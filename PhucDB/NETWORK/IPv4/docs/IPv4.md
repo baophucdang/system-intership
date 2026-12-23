@@ -225,16 +225,4 @@ Nếu Switch chưa biết MAC đích, nó có thể thực hiện Unknown Unicas
 | IPv6 | Có | Không ở lớp IP | Có |
 | Ví dụ | IPTV, OSPF | DHCP, ARP (L2) | HTTPS, SSH |
 
-### 4.5. So sánh mức tiêu thụ băng thông
 
-Giả sử một Server truyền một luồng video 10 Mbps, có 100 thiết bị trong cùng VLAN và chỉ 20 thiết bị muốn xem. Bỏ qua overhead giao thức và giả sử Multicast được hỗ trợ đầy đủ.
-
-| Phương thức | Băng thông đầu ra Server | Số thiết bị được chuyển tiếp video |
-|:---|---:|---:|
-| Unicast | 20 × 10 = 200 Mbps | 20 |
-| Broadcast | 10 Mbps | 100 |
-| Multicast | 10 Mbps | 20 |
-
-![So sánh băng thông](../image/07-bandwidth-comparison.png)
-
-Multicast giảm số bản sao tại nguồn so với Unicast và hạn chế lưu lượng không cần thiết so với Broadcast. Băng thông trên từng liên kết trong mạng còn phụ thuộc vào topology và cách thiết bị mạng nhân bản gói tin. Broadcast video trong bảng chỉ là giả định minh họa.

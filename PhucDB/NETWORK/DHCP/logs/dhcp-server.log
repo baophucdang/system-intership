@@ -1,0 +1,26 @@
+2026-12-24T07:32:24.205724+00:00 ubuntu dhcpd[7700]: Internet Systems Consortium DHCP Server 4.4.3-P1
+2026-12-24T07:32:24.206011+00:00 ubuntu dhcpd[7700]: Copyright 2004-2022 Internet Systems Consortium.
+2026-12-24T07:32:24.206058+00:00 ubuntu dhcpd[7700]: All rights reserved.
+2026-12-24T07:32:24.206103+00:00 ubuntu dhcpd[7700]: For info, please visit https://www.isc.org/software/dhcp/
+2026-12-24T07:32:24.213508+00:00 ubuntu dhcpd[7700]: Config file: /etc/dhcp/dhcpd.conf
+2026-12-24T07:32:24.213768+00:00 ubuntu dhcpd[7700]: Database file: /var/lib/dhcp/dhcpd.leases
+2026-12-24T07:32:24.213799+00:00 ubuntu dhcpd[7700]: PID file: /run/dhcp-server/dhcpd.pid
+2026-12-24T07:32:24.213825+00:00 ubuntu dhcpd[7700]: Internet Systems Consortium DHCP Server 4.4.3-P1
+2026-12-24T07:32:24.213857+00:00 ubuntu dhcpd[7700]: Copyright 2004-2022 Internet Systems Consortium.
+2026-12-24T07:32:24.213883+00:00 ubuntu dhcpd[7700]: All rights reserved.
+2026-12-24T07:32:24.213910+00:00 ubuntu dhcpd[7700]: For info, please visit https://www.isc.org/software/dhcp/
+2026-12-24T07:32:24.215279+00:00 ubuntu dhcpd[7700]: Wrote 1 leases to leases file.
+2026-12-24T07:32:24.225458+00:00 ubuntu dhcpd[7700]: Listening on LPF/ens37/00:0c:29:ac:29:46/192.168.10.0/24
+2026-12-24T07:32:24.225603+00:00 ubuntu dhcpd[7700]: Sending on   LPF/ens37/00:0c:29:ac:29:46/192.168.10.0/24
+2026-12-24T07:32:24.225630+00:00 ubuntu dhcpd[7700]: Sending on   Socket/fallback/fallback-net
+2026-12-24T07:32:24.225964+00:00 ubuntu dhcpd[7700]: Server starting service.
+2026-12-24T07:33:02.984734+00:00 ubuntu dhcpd[7700]: DHCPREQUEST for 192.168.10.100 from 00:50:56:c0:00:02 (DESKTOP-4CI5HFM) via ens37
+2026-12-24T07:33:03.149617+00:00 ubuntu dhcpd[7700]: ns1.example.org: no A record associated with address
+2026-12-24T07:33:03.165054+00:00 ubuntu dhcpd[7700]: ns2.example.org: no A record associated with address
+2026-12-24T07:33:03.165409+00:00 ubuntu dhcpd[7700]: DHCPACK on 192.168.10.100 to 00:50:56:c0:00:02 (DESKTOP-4CI5HFM) via ens37
+2026-12-24T07:35:11.737217+00:00 ubuntu dhcpd[7700]: reuse_lease: lease age 129 (secs) under 25% threshold, reply with unaltered, existing lease for 192.168.10.100
+2026-12-24T07:35:11.737646+00:00 ubuntu dhcpd[7700]: DHCPREQUEST for 192.168.10.100 from 00:50:56:c0:00:02 (DESKTOP-4CI5HFM) via ens37
+2026-12-24T07:35:11.851992+00:00 ubuntu dhcpd[7700]: ns1.example.org: no A record associated with address
+2026-12-24T07:35:11.954138+00:00 ubuntu dhcpd[7700]: ns2.example.org: no A record associated with address
+2026-12-24T07:35:11.954548+00:00 ubuntu dhcpd[7700]: DHCPACK on 192.168.10.100 to 00:50:56:c0:00:02 (DESKTOP-4CI5HFM) via ens37
+2026-12-24T07:35:12.152755+00:00 ubuntu dhcpd[7700]: DHCPRELEASE of 192.168.10.100 from 00:50:56:c0:00:02 (DESKTOP-4CI5HFM) via ens37 (found)

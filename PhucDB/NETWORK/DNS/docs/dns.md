@@ -264,7 +264,7 @@ Nếu không chỉ định `@DNS_SERVER`, dig sử dụng thông tin resolver tr
 dig @192.168.10.10 cloud.test A
 ```
 
-Ví dụ kết quả rút gọn (minh họa):
+
 
 ```text
 ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 12345
@@ -309,9 +309,8 @@ Thử truy vấn một tên không tồn tại:
 dig @192.168.10.10 nonexistent.cloud.test
 ```
 
-Kết quả mong đợi: `NXDOMAIN`.
+Kết quả: `NXDOMAIN`.
 
-*Tham khảo mục 5: [BIND 9 – Manual Pages, dig][6].*
 
 ## 6. Tìm hiểu cách sử dụng file `hosts`
 
@@ -378,7 +377,7 @@ ping cloud.test
 | Khả năng mở rộng | Hạn chế | Cao |
 | Ứng dụng | Thử nghiệm, ghi đè cục bộ | Mạng doanh nghiệp và Internet |
 
-**Lưu ý:** `dig`, `host` và `nslookup` là các công cụ truy vấn DNS, không dùng file hosts làm nguồn bản ghi. Dùng `getent`, `ping` hoặc `curl` để thử cơ chế phân giải của hệ điều hành. Sau khi thực hành, xóa các dòng `cloud.test` đã thêm vào hosts để kiểm tra BIND thực sự hoạt động ở mục 7.
+
 
 ## 7. Cài đặt một trang WordPress và truy cập bằng địa chỉ `cloud.test`
 
@@ -397,13 +396,6 @@ mariadb --version
 apache2 -v
 ```
 
-Nếu UFW đang bật, cho phép truy cập HTTP từ mạng nội bộ:
-
-```bash
-sudo ufw allow from 192.168.10.0/24 to 192.168.10.10 port 80 proto tcp
-sudo ufw status
-curl -I http://127.0.0.1
-```
 
 ### 7.2. Tạo cơ sở dữ liệu WordPress
 
@@ -412,22 +404,14 @@ sudo mariadb-secure-installation
 sudo mariadb
 ```
 
-Thực hiện các câu lệnh SQL sau. Thay mật khẩu mẫu bằng mật khẩu mạnh riêng trước khi chạy; không công khai mật khẩu trong báo cáo hoặc GitHub.
 
-```sql
-CREATE DATABASE wordpress CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'wpuser'@'localhost' IDENTIFIED BY 'THAY_BANG_MAT_KHAU_MANH';
-GRANT ALL PRIVILEGES ON wordpress.* TO 'wpuser'@'localhost';
-EXIT;
-```
+![](..\image\image4.png)
 
 Kiểm tra tài khoản:
 
 ```bash
 mariadb -u wpuser -p wordpress
 ```
-
-Nhập `EXIT;` để thoát MariaDB.
 
 ### 7.3. Tải mã nguồn WordPress
 
@@ -444,13 +428,7 @@ sudo find /var/www/cloud.test -type d -exec chmod 755 {} \;
 sudo find /var/www/cloud.test -type f -exec chmod 644 {} \;
 ```
 
-Cấp quyền ghi cho thư mục upload của WordPress. Không cấp quyền ghi toàn bộ mã nguồn cho Web Server hoặc dùng `chmod 777`.
 
-```bash
-sudo mkdir -p /var/www/cloud.test/wp-content/uploads
-sudo chown www-data:www-data /var/www/cloud.test/wp-content/uploads
-sudo chmod 755 /var/www/cloud.test/wp-content/uploads
-```
 
 ### 7.4. Cấu hình Apache Virtual Host
 
@@ -460,90 +438,31 @@ sudo vi /etc/apache2/sites-available/cloud.test.conf
 
 Nội dung:
 
-```apache
-<VirtualHost *:80>
-    ServerName cloud.test
-    ServerAlias www.cloud.test
-    DocumentRoot /var/www/cloud.test
-    DirectoryIndex index.php index.html
+![](..\image\image5.png)
 
-    <Directory /var/www/cloud.test>
-        Options FollowSymLinks
-        AllowOverride All
-        Require all granted
-    </Directory>
-
-    ErrorLog /var/log/apache2/cloud.test-error.log
-    CustomLog /var/log/apache2/cloud.test-access.log combined
-</VirtualHost>
-```
-
-Kiểm tra và khởi động lại Apache:
+Khởi động lại Apache:
 
 ```bash
-sudo a2enmod rewrite
-sudo a2ensite cloud.test.conf
-sudo apache2ctl configtest
 sudo systemctl reload apache2
 sudo apache2ctl -S
-curl -I --resolve cloud.test:80:192.168.10.10 http://cloud.test/
 ```
 
-Virtual Host giúp Apache chọn đúng website dựa vào HTTP Host. DNS chỉ cung cấp địa chỉ IP, không quyết định thư mục chứa mã nguồn WordPress.
 
 ### 7.5. Cấu hình DNS Client trên Windows
 
-Kiểm tra VMnet2 trong PowerShell Administrator:
-
-```powershell
-Get-NetAdapter
-Get-NetIPAddress -InterfaceAlias "VMware Network Adapter VMnet2" -AddressFamily IPv4
-```
-
-Nếu chưa có IP thích hợp, cấu hình IPv4 tĩnh `192.168.10.100/24` qua thuộc tính của card VMnet2 (không đặt gateway). Nếu đang dùng DHCP và đã có IP đúng subnet, có thể giữ nguyên địa chỉ đó.
 
 Thiết lập DNS:
 
-```powershell
-Set-DnsClientServerAddress `
-  -InterfaceAlias "VMware Network Adapter VMnet2" `
-  -ServerAddresses ("192.168.10.10")
+![](..\image\image6.png)
 
-ipconfig /flushdns
-nslookup cloud.test 192.168.10.10
-```
-
-Vì Windows có thể sử dụng đồng thời Wi-Fi và VMnet2, nếu cần có thể định tuyến truy vấn riêng cho miền lab bằng NRPT:
-
-```powershell
-Add-DnsClientNrptRule -Namespace "cloud.test",".cloud.test" `
-  -NameServers "192.168.10.10" -Comment "DNS Lab cloud.test"
-```
 
 Kiểm tra phân giải qua DNS hệ điều hành và cổng Web:
 
-```powershell
-Resolve-DnsName cloud.test -DnsOnly -NoHostsFile
-Test-NetConnection cloud.test -Port 80
-```
+![](..\image\image7.png)
 
-Địa chỉ mong đợi là `192.168.10.10`, cổng 80 có `TcpTestSucceeded : True`. Nếu trình duyệt sử dụng Secure DNS/DoH với resolver ngoài, cấu hình nó sử dụng DNS hệ thống cho lab. Đảm bảo đã xóa bản ghi `cloud.test` khỏi file hosts trước khi thử nghiệm.
+
 
 ### 7.6. Hoàn tất cài đặt WordPress trên trình duyệt
 
-Truy cập `http://cloud.test/` và thực hiện:
-
-1. Chọn ngôn ngữ.
-2. Điền tên database `wordpress`, username `wpuser`, mật khẩu đã đặt, database host `localhost`, table prefix `wp_`.
-3. Nếu WordPress yêu cầu tạo `wp-config.php` thủ công do quyền ghi hạn chế, sao chép nội dung mà trình cài đặt cung cấp vào `/var/www/cloud.test/wp-config.php` trên Ubuntu.
-
-```bash
-sudo vi /var/www/cloud.test/wp-config.php
-sudo chown root:www-data /var/www/cloud.test/wp-config.php
-sudo chmod 640 /var/www/cloud.test/wp-config.php
-```
-
-4. Tiếp tục trình cài đặt, nhập tên website, tên tài khoản quản trị, mật khẩu mạnh và email.
-5. Đăng nhập quản trị tại `http://cloud.test/wp-admin/` và kiểm tra trang chủ tại `http://cloud.test/`.
-
+![](..\image\image8.png)
 

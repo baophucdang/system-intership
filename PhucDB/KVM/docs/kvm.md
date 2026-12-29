@@ -41,7 +41,7 @@ Tuy nhiên, đây là cách phân loại dựa trên sự phụ thuộc vào Hos
 | Chi phí | Cao, với nhiều mức phí bản quyền và hỗ trợ | Thấp hơn so với VMware, tính theo số lượng CPU | Miễn phí (mã nguồn mở), có hỗ trợ trả phí | Miễn phí, có phiên bản hỗ trợ trả phí |
 | Cộng đồng và hỗ trợ | Rất lớn, nhiều tài liệu và hỗ trợ từ VMware | Tích hợp tốt trong hệ sinh thái Microsoft | Cộng đồng mã nguồn mở lớn, nhiều tài liệu | Cộng đồng mã nguồn mở mạnh mẽ, hỗ trợ trả phí tốt |
 
-# Phân loại hypervisor
+#### Phân loại hypervisor
 Có hai loại Hypervisor chính, mỗi loại phù hợp với từng mục đích sử dụng và môi trường triển khai khác nhau:
 - Hypervisor Type 1 (Native/Bare-metal): Đây là loại Hypervisor hoạt động trực tiếp trên phần cứng máy chủ vật lý, không cần hệ điều hành trung gian. Type 1 thường được sử dụng trong các trung tâm dữ liệu và môi trường doanh nghiệp, vì mang lại hiệu suất cao, khả năng chia sẻ tài nguyên hiệu quả giữa các máy ảo, giảm độ trễ và đảm bảo sự tách biệt, ổn định giữa các môi trường ảo hóa. Loại này giúp doanh nghiệp tối ưu hóa sử dụng tài nguyên vật lý và giảm chi phí đầu tư hạ tầng.
 - Hypervisor Type 2 (Hosted): Đây là loại Hypervisor được cài đặt như một ứng dụng trên hệ điều hành chủ của máy vật lý. Các hệ điều hành khách sẽ chạy đồng thời trên máy vật lý thông qua lớp Hypervisor này. Type 2 phù hợp cho các nhu cầu thử nghiệm, kiểm thử phần mềm hoặc cài đặt các môi trường ảo hóa trên máy trạm cá nhân. Tuy nhiên, do chia sẻ tài nguyên với hệ điều hành chủ, hiệu suất thường thấp hơn so với Type 1 và có thể chịu ảnh hưởng từ chính hệ điều hành chủ.
@@ -226,9 +226,9 @@ Khi VM1 gửi dữ liệu đến VM2
 Host có thể giao tiếp với hai VM qua địa chỉ 192.168.100.1/24 trên virbr1.
 Isolated áp dụng cho mạng đang xét. Nếu VM có thêm một card NAT, VM vẫn có thể truy cập Internet qua card đó.
 
-### 2.6 Phân biệt thin và thick provisioning
+## 2.6 Phân biệt thin và thick provisioning
 
-#### 2.6.1 Thick provisioning
+### 2.6.1 Thick provisioning
 
 ![](../images/thin.png)
 
@@ -247,7 +247,7 @@ Thick Provisioned Lazy Zeroe thì như Quick Format, sao chép dự liệu đế
 Vì lý do bảo mật dữ liệu, eager zeroing là phổ biến hơn so với lazy zeroing trong thick-provisioned virtual disks. Khi bạn xóa một file disk máy ảo (vmdk), dữ liệu trên datastore không bị xóa hoàn toàn, các block được đánh dấu là available, cho đến khi hệ điều hành ghi đè chúng. Nếu bạn muốn tạo eager zeroed muốn trên datastore, vùng đĩa sẽ bị xóa hoàn toàn (nghĩa là zeroed), do đó ngăn chặn bất kỳ ai có ý định xấu có thể khôi phục dữ liệu trước đó - ngay cả khi họ sử dụng phần mềm chuyên dụng của bên thứ ba.
 
 
-#### 2.6.2 Thin Provisioning
+### 2.6.2 Thin Provisioning
 
 Thin provisioning là một loại phân bổ trước bộ nhớ khác. Đĩa ảo được tạo kiểu thin provisioning chỉ tiêu thụ không gian cần thiết ban đầu và tăng theo thời gian theo nhu cầu.
 Ví dụ: Nếu tạo một đĩa ảo 30GB mới thin provisioning và sao chép 10 GB tệp, kích thước của tệp VMDK kết quả sẽ là 10 GB, trong khi bạn sẽ có tệp VMDK 30 GB nếu đã chọn sử dụng đĩa được tạo thick provisioning.
@@ -258,3 +258,141 @@ Các đĩa ảo thin provisioning nhanh chóng tạo và hữu ích để tiết
 
 
 Hiệu suất thì Thick Provisioned Eager Zeroed sẽ có hiệu suất tốt nhất, sau đó đến Thick Provisioned Lazy Zeroe và sau cùng là Thin Provisioned.
+
+## 2.7 Định dạng file image
+Công nghệ ảo hóa phần cứng QEMU rất giống với KVM. Cả hai đều được điều khiển thông qua libvirt, cả hai đều hỗ trợ tính năng thiết lập giống nhau, và tất cả các hình ảnh máy ảo tương thích với KVM thì cũng tương thích với QEMU. Điểm khác biệt chính giữa QEMU và KVM là QEMU không hỗ trợ ảo hóa bản địa (native virtualization); do đó, QEMU có hiệu suất kém hơn KVM.
+
+QEMU được sử dụng trong các trường hợp sau:
+- Chạy trên các phần cứng cũ không hỗ trợ ảo hóa.
+- Chạy các dịch vụ Compute trên một máy ảo cho mục đích phát triển hoặc thử nghiệm.
+
+QEMU hỗ trợ các định dạng hình ảnh máy ảo sau đây:
+- Raw
+- QEMU Copy-on-write (qcow2)
+- VMWare virtual machine disk format (vmdk)
+
+File Image (còn gọi là file ảnh) của đĩa CD/DVD chính là một dạng file có định dạng theo các chuẩn tạo file ảnh. File image là một file đóng gói hết tất cả nội dung của một đĩa CD/DVD vào trong nó.
+
+Trong KVM Guest có 2 thành phần chính đó là VM definition được lưu dưới dạng file xml tại /etc/libvirt/qemu. File này chứa các thông tin của máy ảo như tên, số ram, số cpu... File còn lại là storage thường được lưu dưới dạng file image tại thư mục /var/lib/libvirt/images.
+
+3 định dạng thông dụng nhất của file image sử dụng trong KVM đó là ISO, raw và qcow2.
+
+### 2.7.1 File ISO
+
+File ISO là file ảnh của 1 đĩa CD/DVD, nó chứa toàn bộ dữ liệu của đĩa CD/DVD đó. File ISO thường được sử dụng để cài đặt hệ điều hành vủa VM, người dùng có thể import trực tiếp hoặc tải từ trên internet về.
+
+Boot từ file ISO cũng là một trong số những tùy chọn mà người dùng có thể sử dụng khi tạo máy ảo.
+
+### 2.7.2 File raw
+
+Là định dạng file image phi cấu trúc
+
+Khi người dùng tạo mới một máy ảo có disk format là raw thì dung lượng của file disk sẽ đúng bằng dung lượng của ổ đĩa máy ảo bạn đã tạo.
+
+Định dạng raw là hình ảnh theo dạng nhị phân (bit by bit) của ổ đĩa.
+
+Mặc định khi tạo máy ảo với virt-manager hoặc không khai báo khi tạo VM bằng virt-install thì định dạng ổ đĩa sẽ là raw. Hay nói cách khác, raw chính là định dạng mặc định của QEMU.
+
+### 2.7.3 File qcow2
+
+-  Qcow2 là một định dạng tập tin cho image nơi các tập tin được sử dụng bởi QEMU. Viết tắt của "QEMU Copy On Write " và sử dụng một cách thức tối ưu hóa lưu trữ disk để trì hoãn phân bổ dung lượng lưu trữ cho đến khi nó thực sự cần thiết. Các tập tin trong định dạng qcow có thể chứa một loạt các disk image thường được gắn liền với client cụ thể các hệ điều hành . Hai phiên bản của các định dạng tồn tại: qcow, và qcow2, trong đó sử dụng các .qcow và .qcow2 mở rộng tập tin, tương ứng.
+
+- Qcow2 là một phiên bản cập nhật của định dạng qcow, nhằm để thay thế. Khác biệt với bản gốc là qcow2 hỗ trợ nhiều snapshots thông qua một mô hình mới, linh hoạt để lưu trữ ảnh chụp nhanh. Khi khởi tạo máy ảo mới sẽ dựa vào disk này rồi snapshot thành một máy mới.
+
+- Qcow2 hỗ trợ copy-on-write với những tính năng đặc biệt như snapshot, mã hóa ,nén dữ liệu...
+
+	+ Các tập tin với định dạng này có thể phát triển khi dữ liệu được thêm vào. Điều này cho phép kích thước tệp nhỏ hơn hình ảnh đĩa thô , phân bổ toàn bộ không gian image vào tệp, ngay cả khi các phần của nó trống. Điều này đặc biệt hữu ích cho các hệ thống tập tin không hỗ trợ các lỗ hổng, chẳng hạn như FAT32.
+
+	+ Định dạng qcow cũng cho phép lưu trữ các thay đổi được thực hiện với một base image chỉ đọc trên một tập tin qcow riêng biệt bằng cách sử dung copy on write . Tập tin qcow mới này chứa đường dẫn đến base image để có thể tham chiếu trở lại khi cần thiết. Khi một phần dữ liệu cụ thể đã được đọc từ image mới này, nội dung sẽ được lấy ra từ nó nếu nó là mới và được lưu giữ ở đó; Nếu không, dữ liệu sẽ được lấy ra từ base image.
+
+	+ Tính năng tùy chọn bao gồm AES mã hóa và zlib dựa trên giải nén trong suốt .
+
+	+ Một bất lợi của hình ảnh qcow là không thể được gắn trực tiếp như disk image.
+	
+- Copy on write (cow), đôi khi được gọi là chia sẻ tiềm ẩn, là một kỹ thuật quản lý tài nguyên được sử dụng trong lập trình máy tính để thực hiện có hiệu quả thao tác "nhân bản" hoặc "sao chép" trên các tài nguyên có thể thay đổi. Nếu một tài nguyên được nhân đôi nhưng không bị sửa đổi, không cần thiết phải tạo một tài nguyên mới. Tài nguyên có thể được chia sẻ giữa bản sao và bản gốc. Sửa đổi vẫn phải tạo ra một bản sao, do đó kỹ thuật: các hoạt động sao chép được hoãn đến việc viết đầu tiên. Bằng cách chia sẻ tài nguyên theo cách này, có thể làm giảm đáng kể lượng tiêu thụ tài nguyên của các bản sao chưa sửa đổi.
+
+- Qcow2 hỗ trợ việc tăng bộ nhớ bằng cơ chế Thin Provisioning (Máy ảo dùng bao nhiêu file có dung lượng bấy nhiêu).
+
+
+## 2.8 Giới thiệu về Linux Bridge
+
+Để hiểu về Linux Bridge trước tiên ta nên hiểu trong Network Bridge là gì?
+
+- Hiểu theo nghĩa một thiết bị: 
+
++Bridge là thiết bị mạng thuộc lớp thứ 2 trong mô hình OSI (Data Link Layer). Bridge được sử dụng để ghép nối 2 mạng để tạo thành một mạng lớn hơn (Bridge dùng làm cầu nối giữa hai mạng Ethernet).
+
++Khi có một gói tin từ một máy tính thuộc mạng này chuyển tới một máy tính thuộc mạng khác, Bridge sẽ sao chép lại gói tin và và gửi nó tới mạng đích.
+
++Bridge là hoạt động trong suốt, các máy tính thuộc các mạng khác nhau có thể gửi các thông tin với nhau đơn giản mà không cần biết sự có mặt của Bridge.
+
++Một Bridge có thể xử lý được nhiều lưu thông trên mạng cũng như địa chỉ IP cùng một lúc. Tuy nhiên, Bridge chỉ kết nối những mạng cùng loại và sử dụng cho những mạng tốc độ cao sẽ khó hơn nếu chúng nằm cách xa nhau.
+
+- Linux Bridge trong ảo hóa network
+
+Linux bridge là một switch dạng mềm – đây là 1 trong 3 công nghệ cung cấp switch ảo trong hệ thống Linux (bên cạnh macvlan và OpenvSwitch), giải quyết vấn đề ảo hóa network bên trong các thiết bị vật lý.
+
+Linux bridge sẽ tạo ra các switch layer 2 kết nối các máy ảo (VM) để các VM đó giao tiếp được với nhau và có thể kết nối được ra mạng ngoài. Linux bridge thường sử dụng kết hợp với hệ thống ảo hóa KVM-QEMU.
+
+Linux Bridge bản chất là một switch ảo và được sử dụng với ảo hóa KVM/QEMU. Nó là 1 module trong nhân kernel của hệ điều hành Linux. Sử dụng câu lệnh brctl để quản lý.
+
+### 2.8.1 Một số khái niệm thường sử dụng trong Linux Bridge
+
+#### Port
+
++ Trong network, khái niệm port đại diện cho điểm vào ra của dữ liệu trên máy tính hoặc các thiết bị mạng. Port có thể là khái niệm phần mềm hoặc phần cứng. Software port là khái niệm tồn tại trong hệ điều hành. Chúng thường là các điểm vào ra cho các lưu lượng của ứng dụng. Tức là khái niệm port mức logic. Ví dụ: port 80 trên server liên kết với Web server và truyền các lưu lượng HTTP.
+
++ Hardware port (port khái niệm phần cứng): là các điểm kết nối lưu lượng ở mức khái niệm vật lý trên các thiết bị mạng như switch, router, máy tính, … ví dụ: router với cổng kết nối RJ45 (L2/Ethernet) kết nối tới máy tính của bạn.
+
++ Physical switch port: Thông thường chúng ta hay sử dụng các switch L2/ethernet với các cổng RJ45. Một đầu connector RJ45 kết nối port trên switch tới các port trên NIC của máy tính.
+
++ Virtual switch port: giống như các physical switch port mà tồn tại như một phần mềm trên switch ảo. cả virtual NIC và virtual port đều duy trì bởi phần mềm, được kết nối với nhau thông qua virtual cable.
+
+#### Uplink port
+
+Uplink port là khái niệm chỉ điểm vào ra của lưu lượng trong một switch ra các mạng bên ngoài. Nó sẽ là nơi tập trung tất cả các lưu lượng trên switch nếu muốn ra mạng ngoài.
+
+Virtual uplink switch port được hiểu có chức năng tương đương, là điểm để các lưu lượng trên các máy guest ảo đi ra ngoài máy host thật, hoặc ra mạng ngoài. Khi thêm một interface trên máy thật vào bridge (tạo mạng bridging với interface máy thật và đi ra ngoài), thì interface trên máy thật chính là virtual uplink port.
+
+#### Tap interface
+
+Ethernet port trên máy ảo gọi là vNIC (Virtual NIC). Virtual port được mô phỏng với sự hỗ trợ của KVM/QEMU.
+
+Port trên máy ảo VM chỉ có thể xử lý các frame Ethernet. Trong môi trường thực tế (không ảo hóa) interface NIC vật lý sẽ nhận và xử lý các frame Ethernet. Nó sẽ bóc lớp header và chuyển tiếp payload (thường là gói tin IP) tới lên cho hệ điều hành. Tuy nhiên, với môi trường ảo hóa, nó sẽ không làm việc vì các virtual NIC sẽ mong đợi các frame Ethernet. Chính vì thể phải có một cách khác để các gói tin chuyển tiếp ra ngoài.
+
+Tap interface sử dụng trong Linux bridge là để chuyến tiếp frame Ethernet vào nó. Hay nói cách khác, máy ảo kết nối tới tap interface sẽ có thể nhận được các khung frame Ethernet. Và do đó, máy ảo VM có thể tiếp tục được mô phỏng như là một máy vật lý ở trong mạng.
+
+-> Về cơ bản tap interface là một port trên switch dùng để kết nối với các máy ảo VM.
+
+### 2.8.2 Chức năng của một switch ảo do Linux bridge tạo ra
+
++ STP: Spanning Tree Protocol - giao thức chống lặp gói tin trong mạng.
+
++ VLAN: chia switch (do linux bridge tạo ra) thành các mạng LAN ảo, cô lập traffic giữa các VM trên các VLAN khác nhau của cùng một switch.
+
++ FDB (forwarding database): chuyển tiếp các gói tin theo database để nâng cao hiệu năng switch. Database lưu các địa chỉ MAC mà nó học được. Khi gói tin Ethernet đến, bridge sẽ tìm kiếm trong database có chứa MAC address không. Nếu không, nó sẽ gửi gói tin đến tất cả các cổng.
+
+###  2.8.3 Công cụ và lệnh làm việc với Linux Bridge
+
+Linux bridge được hỗ trợ từ version nhân kernel từ 2.4 trở lên. Để sử dụng và quản lý các tính năng của linux birdge, cần cài đặt gói bridge-utilities (dùng các câu lệnh brctl để sử dụng linux bridge). Cài đặt dùng lệnh như sau:
+
+```
++ Ubuntu
+sudo apt-get install bridge-ultils -y
+
++ Centos
+sudo yum install bridge-ultils -y
+```
+
+### 2.8.4 Bridge management commandline
+
+|ACTION	|BRCTL	|BRIDGE|
+|-|-|-|
+|Tạo một bridge|	`brctl addbr <bridge>`| |	
+|Xóa đi một bridge|	`brctl delbr <bridge>`| |
+|Thêm một interface (port) to bridge	| `brctl addif <bridge> <ifname>`	| |
+|Xóa đi một interface (port) on bridge |	`brctl delbr <bridge>`|  |	
+
+
+
+

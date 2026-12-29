@@ -1,7 +1,5 @@
 # 1. Các tính năng của KVM đối với VM
 
-Trong mô hình LAB này, VMware Workstation trên Windows chạy Ubuntu Desktop 24.04. Ubuntu đóng vai trò KVM Host. Máy ảo được tạo bên trong Ubuntu có tên VM01. Vì vậy, khi tạm dừng VM01 bằng Virt-manager, Ubuntu Host vẫn chạy và có thể quản lý các VM khác.
-
 Các tính năng quản trị máy ảo được cung cấp bởi nhiều thành phần phối hợp với nhau.
 
 | Thành phần | Vai trò |
@@ -84,8 +82,6 @@ Sao lưu tạo bản dữ liệu có thể dùng để phục hồi khi VM hoặ
 
 Với VM01, cần lưu XML và nội dung đĩa tại cùng mốc. Nếu đĩa có nhiều lớp, phải lưu đủ các lớp phụ thuộc hoặc tạo bản đĩa độc lập chứa dữ liệu hiện hành. Với VM dùng UEFI, TPM ảo hoặc mã hóa, cần chuẩn bị thêm trạng thái và khóa tương ứng.
 
-Trong mô hình VMware, hai thư mục khác nhau bên trong Ubuntu Host có thể vẫn nằm trên cùng một ổ đĩa ảo VMware. Để bảo vệ trước sự cố mất ổ đĩa đó, cần lưu thêm bản sao ở nơi độc lập.
-
 ## 1.7. Khôi phục máy ảo (Restore)
 
 Khôi phục đưa VM trở lại trạng thái sử dụng được sau sự cố. Cách thực hiện phụ thuộc vào thành phần bị mất hoặc hỏng.
@@ -121,17 +117,6 @@ Snapshot ghi nhận một mốc trạng thái để có thể quay lại bằng 
 | Internal Snapshot | Lưu mốc bên trong tệp QCOW2. Các trạng thái có thể dùng chung những khối dữ liệu chưa thay đổi. |
 | External Snapshot | Giữ lớp đĩa tại mốc chụp và chuyển các lần ghi mới sang một tệp overlay. Khi đọc, nếu dữ liệu chưa có ở lớp trên, QEMU tìm ở lớp bên dưới. |
 
-Ví dụ kiểm chứng trên VM01 sử dụng một ổ đĩa QCOW2, chụp snapshot nội bộ khi máy đã tắt.
-
-| Bước | Thao tác | Kết quả cần quan sát |
-|---|---|---|
-| 1 | Tạo tệp /var/tmp/kiemtra.txt chứa nội dung A, sau đó tắt VM01. | Nội dung A đã được ghi xuống đĩa. |
-| 2 | Tạo snapshot có tên S0. | S0 xuất hiện trong danh sách snapshot. |
-| 3 | Bật VM01, sửa nội dung thành B, đọc lại và tắt máy. | Tệp hiện chứa B. |
-| 4 | Revert về S0 rồi bật VM01. | Tệp trở lại nội dung A. |
-
-Khi quay về S0, các thay đổi sau mốc này có thể mất khỏi trạng thái hiện hành. Chỉ thử trên dữ liệu có thể bỏ. Nếu tệp QCOW2 chứa cả đĩa và snapshot nội bộ bị mất, cả hai đều có thể mất theo. Vì vậy, vẫn cần sao lưu độc lập.
-
 ## 1.10. Di chuyển máy ảo (Migration)
 
 Migration chuyển một VM từ host nguồn sang host đích để bảo trì, phân bổ lại tài nguyên hoặc thay đổi hạ tầng. Trong LAB, có thể dựng thêm Ubuntu KVM Host 02 trên VMware để nhận VM01 từ KVM Host 01.
@@ -150,8 +135,6 @@ Nếu hai host dùng chung storage, host đích có thể truy cập đĩa hiệ
 
 Khi tạo máy ảo, người quản trị cần quyết định VM được sử dụng bao nhiêu tài nguyên, hệ điều hành khách nhìn thấy loại phần cứng nào và các thiết bị ảo kết nối tới đâu trên host. Ví dụ, hai VM cùng có một card mạng VirtIO vẫn có thể nằm trên hai mạng khác nhau vì chúng dùng hai nguồn mạng khác nhau
 
-Trong LAB này, Windows chạy VMware Workstation. Máy Ubuntu Desktop 24.04 trong VMware đóng vai trò KVM Host. VM01 là máy ảo tạo bên trong Ubuntu bằng libvirt và QEMU/KVM. Vì vậy, khi cấu hình VM01, cần căn cứ vào tài nguyên Ubuntu Host nhìn thấy
-
 | Thành phần | Cấu hình đề xuất cho VM01 | Lý do lựa chọn |
 |---|---|---|
 | CPU | 2 vCPU, 1 socket, 2 core, 1 thread mỗi core, host-model | Đủ để thực hành các thao tác quản trị cơ bản và dễ đối chiếu topology |
@@ -168,7 +151,7 @@ Trong LAB này, Windows chạy VMware Workstation. Máy Ubuntu Desktop 24.04 tro
 
 vCPU (Virtual Central Processing Unit) là bộ xử lý logic mà hệ điều hành khách sử dụng để chạy các tác vụ. Trong mô hình QEMU/KVM thông thường, mỗi vCPU tương ứng với một luồng thực thi do bộ lập lịch của Linux Host phân phối thời gian CPU
 
-Giả sử VMware cấp cho Ubuntu Host 6 CPU logic. Nếu VM01 và VM02 mỗi máy được cấp 2 vCPU, cả hai có tổng cộng 4 vCPU có thể thực thi. Ubuntu Host vẫn phải xử lý các tác vụ của chính nó, QEMU và I/O. Sáu CPU logic của Ubuntu cũng chịu sự điều phối của VMware trên Windows
+Ubuntu Host có 6 CPU. Nếu VM01 và VM02 mỗi máy được cấp 2 vCPU, cả hai có tổng cộng 4 vCPU có thể thực thi. Ubuntu Host vẫn phải xử lý các tác vụ của chính nó, QEMU và I/O.
 
 | Tùy chọn | Ý nghĩa | Ví dụ |
 |---|---|---|
@@ -387,7 +370,6 @@ Ví dụ một NIC thuộc phần devices trong XML. Địa chỉ MAC dưới đ
 ~~~
 
 Trong cấu hình trên, default là tên mạng libvirt. Để kết luận mạng đó có dùng NAT hay không, phải xem phần forward trong XML của chính mạng
-
 
 # 3. Cấu trúc lưu trữ máy ảo trên KVM
 

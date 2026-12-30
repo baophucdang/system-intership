@@ -373,7 +373,6 @@ Trong cấu hình trên, default là tên mạng libvirt. Để kết luận m�
 
 
 # 3. Cấu trúc lưu trữ máy ảo trên KVM
-
 ## 3.1. Máy ảo được lưu ở đâu?
 ## 3.2. Cấu trúc các thư mục của libvirt
 ## 3.3. File cấu hình máy ảo

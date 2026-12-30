@@ -56,7 +56,7 @@ virt-install --connect qemu:///system \
 | --osinfo | Tự nhận diện hệ điều hành, cho phép tiếp tục nếu không nhận diện được |
 
 Ubuntu được cài trên đĩa ảo 40 GiB trong cửa sổ VM01
-![](..\images\vmcli\vmcli1.png)
+![](../images/vmcli/vmcli1.png)
 
 ## 1.4 Kiểm tra thông tin máy ảo
 
@@ -68,8 +68,8 @@ Ubuntu được cài trên đĩa ảo 40 GiB trong cửa sổ VM01
 | virsh domiflist VM01 | Mạng, loại NIC và địa chỉ MAC |
 | virsh domifaddr VM01 | IP nếu libvirt có thông tin cấp phát |
 
-![](..\images\vmcli\vmcli2.png)
-![](..\images\vmcli\vmcli3.png)
+![](../images/vmcli/vmcli2.png)
+![](../images/vmcli/vmcli3.png)
 
 ## 1.5 Quản lý trạng thái máy ảo
 
@@ -82,7 +82,7 @@ Ubuntu được cài trên đĩa ảo 40 GiB trong cửa sổ VM01
 | virsh resume VM01 | Tiếp tục |
 | virsh domstate VM01 | Kiểm tra trạng thái |
 
-![](..\images\vmcli\vmcli4.png)
+![](../images/vmcli/vmcli4.png)
 
 ## 1.6 Chỉnh sửa CPU và RAM
 
@@ -100,7 +100,7 @@ virsh dominfo VM01
 | setvcpus | Tăng từ 2 lên 4 vCPU trong giới hạn đã đặt |
 | setmaxmem | Nâng giới hạn RAM lên 5 GiB |
 | setmem | Đặt RAM cấp cho VM là 5 GiB |
-![](..\images\vmcli\vmcli5.png)
+![](../images/vmcli/vmcli5.png)
 
 ## 1.7 Thêm, xóa và mở rộng Disk
 
@@ -119,20 +119,20 @@ virsh vol-info data.qcow2 --pool default
 | --subdriver qcow2 | Định dạng ảnh đĩa khi gắn vào VM |
 | 4G, --pool default | Đặt dung lượng mới là 4 GiB trong pool default |
 
-![](..\images\vmcli\vmcli6.png)
+![](../images/vmcli/vmcli6.png)
 
 Tháo ổ phụ khỏi VM, giữ dữ liệu
 ~~~bash
 virsh detach-disk VM01 vdb --config
 ~~~
-![](..\images\vmcli\vmcli7.png)
+![](../images/vmcli/vmcli7.png)
 
 Chỉ xóa volume khi đã xác nhận ổ phụ không còn được sử dụng và không cần giữ dữ liệu
 
 ~~~bash
 virsh vol-delete data.qcow2 --pool default
 ~~~
-![](..\images\vmcli\vmcli8.png)
+![](../images/vmcli/vmcli8.png)
 
 ## 1.8 Thêm, xóa và chỉnh sửa NIC
 
@@ -152,8 +152,8 @@ network default chọn mạng nguồn, --model virtio chọn loại NIC. MAC_MOI
 | virsh domif-setlink VM01 MAC_MOI up --config | Bật lại kết nối |
 | virsh detach-interface VM01 network --mac MAC_MOI --config | Tháo NIC theo địa chỉ MAC |
 
-![](..\images\vmcli\vmcli9.png)
-![](..\images\vmcli\vmcli10.png)
+![](../images/vmcli/vmcli9.png)
+![](../images/vmcli/vmcli10.png)
 
 ## 1.9 Cấu hình tự động khởi động VM
 
@@ -167,7 +167,7 @@ Lệnh đầu bật tự khởi động. Tùy chọn --autostart lọc các VM �
 ~~~bash
 virsh autostart VM01 --disable
 ~~~
-![](..\images\vmcli\vmcli11.png)
+![](../images/vmcli/vmcli11.png)
 
 ## 1.10 Snapshot và Revert trên QCOW2
 
@@ -180,7 +180,7 @@ virsh autostart VM01 --disable
 | 5 | Khôi phục bằng virsh snapshot-revert VM01 S0 |
 | 6 | Bật VM01 và đọc lại tệp |
 
-![](..\images\vmcli\vmcli12.png)
+![](../images/vmcli/vmcli12.png)
 
 ## 1.11 Backup VM
 
@@ -214,7 +214,7 @@ virt-clone --connect qemu:///system \
 | --name | Tên bản sao |
 | --file | Đường dẫn đĩa riêng của bản sao |
 
-![](..\images\vmcli\vmcli13.png)
+![](../images/vmcli/vmcli13.png)
 
 
 ## 1.13 Xóa VM
@@ -226,4 +226,4 @@ virsh list --all
 
 Với VM02 đã tắt, undefine xóa định nghĩa máy ảo và giữ lại ổ đĩa
 
-![](..\images\vmcli\vmcli14.png)
+![](../images/vmcli/vmcli14.png)

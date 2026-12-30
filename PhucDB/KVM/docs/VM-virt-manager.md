@@ -7,7 +7,7 @@ Virt-manager là công cụ đồ họa quản lý máy ảo thông qua libvirt.
 ~~~bash
 virt-manager
 ~~~
-![](..\images\vmvirtmanager\image0.png)
+![](../images/vmvirtmanager/image0.png)
 
 ## 1.3. Tạo máy ảo
 
@@ -23,26 +23,26 @@ virt-manager
 
 
 ### Bước 1
-![](..\images\vmvirtmanager\image1.png)
-![](..\images\vmvirtmanager\image2.png)
+![](../images/vmvirtmanager/image1.png)
+![](../images/vmvirtmanager/image2.png)
 
 ### Bước 2
-![](..\images\vmvirtmanager\image3.png)
+![](../images/vmvirtmanager/image3.png)
 
 ### Bước 3
-![](..\images\vmvirtmanager\image4.png)
+![](../images/vmvirtmanager/image4.png)
 
 ### Bước 4
-![](..\images\vmvirtmanager\image5.png)
+![](../images/vmvirtmanager/image5.png)
 
 ### Bước 5
-![](..\images\vmvirtmanager\image6.png)
+![](../images/vmvirtmanager/image6.png)
 
 ### Bước 6
-![](..\images\vmvirtmanager\image7.png)
+![](../images/vmvirtmanager/image7.png)
 
 ### Bước 7
-![](..\images\vmvirtmanager\image8.png)
+![](../images/vmvirtmanager/image8.png)
 
 
 
@@ -56,7 +56,7 @@ virt-manager
 | Pause / Resume | Tạm dừng / Tiếp tục |
 | Force Off | Cắt nguồn khi máy treo, có thể mất dữ liệu chưa lưu |
 
-![](..\images\vmvirtmanager\image9.png)
+![](../images/vmvirtmanager/image9.png)
 
 
 ## 1.5. Chỉnh sửa CPU và RAM
@@ -69,9 +69,9 @@ Khi VM01 đã tắt, các thông số được chỉnh trong cửa sổ Details
 | Memory | Maximum allocation → 5120 MiB | Đặt giới hạn RAM là 5 GiB |
 | Memory | Current allocation → 5120 MiB → Apply | Cấp 5 GiB RAM cho VM |
 
-![](..\images\vmvirtmanager\image10.png)
+![](../images/vmvirtmanager/image10.png)
 
-![](..\images\vmvirtmanager\image11.png)
+![](../images/vmvirtmanager/image11.png)
 
 
 ## 1.6. Quản lý Disk
@@ -82,11 +82,11 @@ Khi VM01 đã tắt, các thông số được chỉnh trong cửa sổ Details
 | Chọn giao tiếp | Disk bus → VirtIO → Finish |
 | Tháo ổ phụ | Chọn đúng ổ 2 GiB → Remove, giữ lại volume |
 
-![](..\images\vmvirtmanager\image12.png)
+![](../images/vmvirtmanager/image12.png)
 
-![Tạo](..\images\vmvirtmanager\image13.png)
+![Tạo](../images/vmvirtmanager/image13.png)
 
-![Xóa](..\images\vmvirtmanager\image14.png)
+![Xóa](../images/vmvirtmanager/image14.png)
 
 
 ## 1.7. Quản lý NIC
@@ -99,11 +99,11 @@ Khi VM01 đã tắt, các thông số được chỉnh trong cửa sổ Details
 
 Network source xác định mạng kết nối. Device model xác định loại card mà guest nhận diện. Địa chỉ MAC giúp phân biệt NIC phụ với NIC gốc
 
-![](..\images\vmvirtmanager\image15.png)
+![](../images/vmvirtmanager/image15.png)
 
-![Tạo Bridge](..\images\vmvirtmanager\image16.png)
+![Tạo Bridge](../images/vmvirtmanager/image16.png)
 
-![Tạo xóa NIC](..\images\vmvirtmanager\image17.png)
+![Tạo xóa NIC](../images/vmvirtmanager/image17.png)
 
 
 
@@ -111,19 +111,19 @@ Network source xác định mạng kết nối. Device model xác định loại
 
 Tại cửa sổ chính, chọn kết nối QEMU/KVM → Edit → Connection Details → Virtual Networks → Dấu cộng
 
-![](..\images\vmvirtmanager\image18.png)
+![](../images/vmvirtmanager/image18.png)
 
-![](..\images\vmvirtmanager\image19.png)
+![](../images/vmvirtmanager/image19.png)
 
-![](..\images\vmvirtmanager\image20.png)
+![](../images/vmvirtmanager/image20.png)
 
 ## 1.9. Quản lý Storage Pool
 
 Tại Edit → Connection Details → Storage, pool default hiển thị các volume do libvirt quản lý
 
-![](..\images\vmvirtmanager\image18.png)
+![](../images/vmvirtmanager/image18.png)
 
-![](..\images\vmvirtmanager\image21.png)
+![](../images/vmvirtmanager/image21.png)
 
 
 
@@ -133,7 +133,7 @@ Tại Edit → Connection Details → Storage, pool default hiển thị các vo
 | Dấu cộng tại danh sách Volumes | Tạo volume mới với tên, định dạng và dung lượng xác định |
 | Delete Volume | Xóa dữ liệu của volume, chỉ áp dụng khi không còn thiết bị phụ thuộc |
 
-![](..\images\vmvirtmanager\image22.png)
+![](../images/vmvirtmanager/image22.png)
 
 Remove trong phần cứng VM có thể chỉ tháo ổ đĩa. Delete Volume xóa dữ liệu lưu trữ
 
@@ -143,9 +143,9 @@ Remove trong phần cứng VM có thể chỉ tháo ổ đĩa. Delete Volume xó
 VM01 ở trạng thái Shutoff → Nhấp chuột phải → Clone
 
 
-![](..\images\vmvirtmanager\image23.png)
+![](../images/vmvirtmanager/image23.png)
 
-![](..\images\vmvirtmanager\image24.png)
+![](../images/vmvirtmanager/image24.png)
 
 
 ## 1.11. Xóa VM
@@ -153,12 +153,12 @@ VM01 ở trạng thái Shutoff → Nhấp chuột phải → Clone
 Phép thử chỉ áp dụng cho bản sao VM03 đã tắt
 
 1. Nhấp chuột phải vào VM02-clone → Delete
-![](..\images\vmvirtmanager\image25.png)
+![](../images/vmvirtmanager/image25.png)
 
 2. Bỏ chọn xóa ổ đĩa nếu cần giữ dữ liệu
-![](..\images\vmvirtmanager\image26.png)
+![](../images/vmvirtmanager/image26.png)
 
 3. Xác nhận thao tác và kiểm tra lại danh sách VM
-![](..\images\vmvirtmanager\image27.png)
+![](../images/vmvirtmanager/image27.png)
 
 
